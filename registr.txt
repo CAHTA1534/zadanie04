@@ -1,0 +1,45 @@
+USE [register]
+GO
+/****** Object:  Table [dbo].[Role]    Script Date: 10.03.2026 9:42:28 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Role](
+	[id] [int] NOT NULL,
+	[name] [nvarchar](max) NOT NULL,
+ CONSTRAINT [PK_Role] PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[user]    Script Date: 10.03.2026 9:42:28 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[user](
+	[login] [nvarchar](max) NOT NULL,
+	[password] [nvarchar](max) NOT NULL,
+	[id] [int] NOT NULL,
+	[roleId] [int] NOT NULL,
+ CONSTRAINT [PK_user] PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+INSERT [dbo].[Role] ([id], [name]) VALUES (1, N'Пользователь')
+INSERT [dbo].[Role] ([id], [name]) VALUES (2, N'Админ')
+INSERT [dbo].[Role] ([id], [name]) VALUES (3, N'Гость')
+GO
+INSERT [dbo].[user] ([login], [password], [id], [roleId]) VALUES (N'CAHTA', N'cahta', 1, 2)
+INSERT [dbo].[user] ([login], [password], [id], [roleId]) VALUES (N'Lime', N'lime', 2, 1)
+INSERT [dbo].[user] ([login], [password], [id], [roleId]) VALUES (N'Гость', N'Гость', 3, 3)
+GO
+ALTER TABLE [dbo].[user]  WITH CHECK ADD  CONSTRAINT [FK_user_Role] FOREIGN KEY([roleId])
+REFERENCES [dbo].[Role] ([id])
+GO
+ALTER TABLE [dbo].[user] CHECK CONSTRAINT [FK_user_Role]
+GO
